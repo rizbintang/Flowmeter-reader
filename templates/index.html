@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Daftar Kamera Aktif</title>
+    <style>
+        table, th, td {
+            border: 1px solid black;
+            padding: 6px;
+            border-collapse: collapse;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        td button {
+            margin-left: 4px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Daftar Kamera Aktif</h1>
+    <a href="{{ url_for('config_camera') }}">+ Tambah Kamera Baru</a>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Nama Kamera</th>
+                <th>RTSP URL</th>
+                <th>Interval Capture (menit)</th>
+                <th>Status</th>
+                <th>Aksi</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for cam in cameras %}
+            <tr>
+                <td>{{ cam.name }}</td>
+                <td>{{ cam.rtsp_url }}</td>
+                <td>{{ cam.capture_interval_min }}</td>
+                <td id="status-{{ cam.id }}">{{ camera_status[cam.id] }}</td>
+                <td>
+                    <a href="{{ url_for('edit_camera', camera_id=cam.id) }}">Edit</a>
+                    |
+                    <form action="{{ url_for('delete_camera', camera_id=cam.id) }}" method="post" style="display:inline;" onsubmit="return confirm('Yakin ingin menghapus kamera ini?');">
+                        <button type="submit">Hapus</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <script>
+        function updateStatus() {
+            fetch("/get_camera_status")
+                .then(response => response.json())
+                .then(data => {
+                    for (const [camId, status] of Object.entries(data)) {
+                        const elem = document.getElementById("status-" + camId);
+                        if (elem) {
+                            elem.innerText = status;
+                        }
+                    }
+                });
+        }
+
+        // Perbarui status kamera setiap 5 detik
+        setInterval(updateStatus, 5000);
+    </script>
+</body>
+</html>

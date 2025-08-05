@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Kamera</title>
+</head>
+<body>
+    <h1>Edit Kamera</h1>
+    <form method="POST">
+        <label>Nama Kamera:</label><br>
+        <input type="text" name="name" value="{{ camera.name }}" required><br><br>
+
+        <label>RTSP URL:</label><br>
+        <input type="text" name="rtsp_url" value="{{ camera.rtsp_url }}" required><br><br>
+
+        <label>Interval Capture (menit):</label><br>
+        <input type="number" name="interval" value="{{ camera.capture_interval_min }}" min="1" required><br><br>
+
+        <button type="submit">Simpan Perubahan</button>
+        <a href="{{ url_for('index') }}">Batal</a>
+    </form>
+</body>
+</html>

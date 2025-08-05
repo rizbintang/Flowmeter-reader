@@ -1,0 +1,18 @@
+-- Tabel untuk menyimpan konfigurasi kamera
+CREATE TABLE IF NOT EXISTS camera_config (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR NOT NULL,
+    rtsp_url VARCHAR NOT NULL,
+    capture_interval_min INTEGER NOT NULL
+);
+
+-- Tabel untuk menyimpan hasil upload dan prediksi
+CREATE TABLE IF NOT EXISTS upload (
+    id SERIAL PRIMARY KEY,
+    filename VARCHAR NOT NULL,
+    filepath VARCHAR NOT NULL,
+    uploaded_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    angle FLOAT,
+    value_sensor FLOAT,
+    value_digit VARCHAR(50)
+);
